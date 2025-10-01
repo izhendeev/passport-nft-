@@ -1,28 +1,54 @@
-# Passport NFT DApp (WIP)
+Passport NFT DApp (WIP)
 
-Экспериментальное децентрализованное приложение для Linera, которое позволяет выпускать «цифровые паспорта» в формате NFT и управлять ими через веб-интерфейс.
+An experimental decentralized application for Linera that issues "digital passports" in the form of NFTs and manages them through a web interface. The project aims to evolve into a SocialFi and on-chain score platform, where each passport represents a user’s digital identity that can grow with achievements, ratings, and network connections.
 
-## Что уже работает
-- смарт-контракт и сервис на Rust с ABI `PassportNftAbi`;
-- хранение паспортов в цепи Linera (сейчас развёрнуто на публичном тестнете Conway);
-- операции `mint`, `transfer`, `addAchievement`, `addNetwork`, `increaseScore`, вызываемые через GraphQL-сервис `linera service`;
-- React-фронтенд (`web-frontend/`), подключающийся к `linera service` по адресу `http://localhost:8080` (или кастомному порту).
+Current Features
 
-## Как запустить локально
-1. Установите Rust и Node.js (рекомендуется Node >= 18).
-2. Соберите `contract` и `service` под `wasm32-unknown-unknown`, опубликуйте модуль и создайте экземпляр приложения с помощью `linera publish-module` и `linera create-application`.
-3. Запустите `linera service --port 8080`, чтобы поднять GraphQL-узел кошелька.
-4. В каталоге `web-frontend/` выполните `npm install`, затем `npm start`.
-5. Откройте в браузере URL вида:
-   ```
-   http://localhost:3000/<CHAIN_ID>?app=<APP_ID>&owner=<OWNER>&port=8080
-   ```
-   Значения `CHAIN_ID`, `APP_ID` и `OWNER` можно получить командой `linera wallet show` и запросом `applications(chainId: ...)` к сервису.
+Smart contract and service in Rust with PassportNftAbi;
 
-## Планируемые улучшения
-- автоматическая выдача ачивок на основе on-chain событий и временных условий;
-- генерация истории паспорта через локальную LLM вместо статичной формы;
-- подготовка production-сборки фронтенда и деплой.
+On-chain storage of passports in the Linera network (currently deployed on the public testnet Conway);
 
-## Статус
-Проект находится в активной разработке. Контракт и UI могут меняться без сохранения обратной совместимости. Issues и pull request’ы приветствуются.
+Supported operations:
+
+mint — issue a new passport;
+
+transfer — change passport ownership;
+
+addAchievement — add achievements;
+
+addNetwork — link network identifiers;
+
+increaseScore — increase the on-chain score;
+
+GraphQL service via linera service for querying and interacting with the application;
+
+React frontend (web-frontend/) connecting to linera service at http://localhost:8080 (or a custom port).
+
+How to Run Locally
+
+Install Rust and Node.js (recommended Node >= 18).
+
+Build contract and service for wasm32-unknown-unknown, publish the module and create an application instance with linera publish-module and linera create-application.
+
+Run linera service --port 8080 to start the GraphQL wallet service.
+
+Inside web-frontend/, run npm install and then npm start.
+
+Open in the browser a URL of the form:
+
+http://localhost:3000/<CHAIN_ID>?app=<APP_ID>&owner=<OWNER>&port=8080
+
+
+Values for CHAIN_ID, APP_ID, and OWNER can be obtained with linera wallet show and a GraphQL query like applications(chainId: ...).
+
+Planned Improvements
+
+Automatic achievements triggered by on-chain events and time-based conditions;
+
+AI-generated passport stories (via local LLM) instead of static form input;
+
+Production build of the frontend and deployment.
+
+Status
+
+The project is under active development. Both contract and UI are subject to change without backward compatibility. Issues and pull requests are welcome.
